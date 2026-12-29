@@ -45,3 +45,82 @@
 - `src/ui/` — по файлу на раздел.
 
 Тесты: `cargo test`.
+Боже, храни вайбкод.
+
+God save vibe coding.
+
+Gott schütze das Vibe-Coding.
+
+Dieu protège le vibe coding.
+
+Dios proteja el vibe coding.
+
+Dio protegga il vibe coding.
+
+Deus proteja o vibe coding.
+
+Deus salve o vibe coding.
+
+上帝保佑氛围编程。
+
+神よ、バイブコーディングを守りたまえ。
+
+신이시여, 바이브 코딩을 지켜주소서.
+
+भगवान वाइब कोडिंग की रक्षा करें।
+
+ليحفظ الله البرمجة بالـ Vibe.
+
+Tanrı vibe coding'i korusun.
+
+Boże, chroń vibe coding.
+
+Боже, бережи вайбкод.
+
+God bescherm het vibe-coderen.
+
+Gud bevare vibe coding.
+
+Gud bevare vibe-koding.
+
+Gud bevare vibe coding.
+
+Jumala varjelkoon vibe-koodausta.
+
+Θεέ μου, προστάτευε το vibe coding.
+
+Bože, ochraňuj vibe coding.
+
+Bože, ochraňuj vibe coding.
+
+Doamne, ocrotește vibe coding-ul.
+
+Isten óvja a vibe codingot.
+
+Tuhan, lindungilah vibe coding.
+
+Chúa phù hộ cho vibe coding.
+
+ขอพระเจ้าคุ้มครองไวบ์โค้ดดิ้ง
+
+אלוהים, שמור על וייב קודינג.
+
+خدا وایب کدنویسی را حفظ کند.
+
+ঈশ্বর ভাইব কোডিং রক্ষা করুন।
+
+خدا وائِب کوڈنگ کی حفاظت کرے۔
+
+Tuhan, lindungilah vibe coding.
+
+Diyos, ingatan ang vibe coding.
+
+God beskerm vibe coding.
+
+Bože, čuvaj vibe coding.
+
+Боже, чувај вајбкодинг.
+
+Боже, пази вайбкодинга.
+
+Dieve, saugok vibe coding.
