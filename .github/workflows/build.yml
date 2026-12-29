@@ -1,0 +1,28 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Toolchain
+        run: rustup update stable --no-self-update && rustup default stable
+      - name: Tests
+        run: cargo test --locked
+      - name: Registry test (Startup and Tweaks)
+        run: cargo test --locked -- --ignored --nocapture
+      - name: Release build
+        run: cargo build --locked --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wcc-windows-x64
+          path: target/release/wcc.exe
+          if-no-files-found: error
