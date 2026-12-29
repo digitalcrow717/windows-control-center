@@ -43,4 +43,9 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" target/release/wcc.exe --verify-tag --title "Windows Control Center ${{ github.ref_name }}" --notes "Сборка для Windows x64. Файл не подписан, поэтому SmartScreen может показать предупреждение."
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        # Релиз, созданный вручную на сайте, уже существует: тогда только добавляем файл.
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "Windows Control Center $TAG" --notes "Сборка для Windows x64. Файл не подписан, поэтому SmartScreen может показать предупреждение."
+          gh release upload "$TAG" target/release/wcc.exe --clobber
