@@ -1,13 +1,16 @@
 use eframe::egui::{self, Ui};
 
+use super::app_icons;
 use super::theme;
 use super::widgets;
+use crate::sys::icon;
 use crate::sys::startup::{self, Entry};
 
 #[derive(Default)]
 pub struct View {
     entries: Option<Result<Vec<Entry>, String>>,
     status: Option<Result<String, String>>,
+    icons: app_icons::Cache,
 }
 
 impl View {
@@ -50,7 +53,8 @@ impl View {
                                     if widgets::switch(ui, &mut enabled, &label).changed() {
                                         change = Some((e.clone(), enabled));
                                     }
-                                    widgets::tile(ui, &e.name);
+                                    let path = icon::command_path(&e.command);
+                                    self.icons.show(ui, path.as_deref(), &e.name, 32.0);
                                     ui.vertical(|ui| {
                                         ui.horizontal(|ui| {
                                             ui.strong(&e.name);

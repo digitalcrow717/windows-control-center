@@ -1,4 +1,4 @@
-//! Анализ занятого места. Только чтение: ничего не удаляет.
+//! Анализ занятого места. Только чтение; удаление — в `delete`.
 
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};

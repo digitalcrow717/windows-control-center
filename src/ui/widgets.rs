@@ -148,7 +148,7 @@ pub fn ring(ui: &mut Ui, percent: f32, color: Color32) {
 }
 
 /// Цветной квадрат с первой буквой вместо значка программы.
-pub fn tile(ui: &mut Ui, name: &str) {
+pub fn tile(ui: &mut Ui, name: &str, size: f32) {
     const COLORS: [Color32; 6] = [
         Color32::from_rgb(98, 105, 164),
         Color32::from_rgb(72, 122, 156),
@@ -157,15 +157,15 @@ pub fn tile(ui: &mut Ui, name: &str) {
         Color32::from_rgb(122, 100, 154),
         Color32::from_rgb(91, 98, 116),
     ];
-    let (rect, _) = ui.allocate_exact_size(egui::vec2(32.0, 32.0), Sense::hover());
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(size, size), Sense::hover());
     let hash = name.bytes().fold(0usize, |h, b| h.wrapping_mul(31).wrapping_add(b.into()));
     let letter: String = name.chars().take(1).flat_map(char::to_uppercase).collect();
-    ui.painter().rect_filled(rect, 9.0, COLORS[hash % COLORS.len()]);
+    ui.painter().rect_filled(rect, size * 0.28, COLORS[hash % COLORS.len()]);
     ui.painter().text(
         rect.center(),
         egui::Align2::CENTER_CENTER,
         letter,
-        egui::FontId::proportional(16.0),
+        egui::FontId::proportional(size * 0.5),
         Color32::WHITE,
     );
 }

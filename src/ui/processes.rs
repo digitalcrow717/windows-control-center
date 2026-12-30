@@ -3,6 +3,7 @@ use std::cmp::Ordering;
 use eframe::egui::{self, Ui};
 use egui_extras::{Column, TableBuilder};
 
+use super::app_icons;
 use super::widgets;
 use crate::monitor::{ProcRow, Snapshot};
 use crate::sys::process;
@@ -26,6 +27,7 @@ pub struct View {
     selected: Option<(u32, u64)>,
     confirm: Option<ProcRow>,
     status: Option<Result<String, String>>,
+    icons: app_icons::Cache,
 }
 
 fn compare(sort: Sort, a: &ProcRow, b: &ProcRow) -> Ordering {
@@ -102,11 +104,16 @@ impl View {
                 }
             })
             .body(|body| {
-                body.rows(20.0, rows.len(), |mut row| {
+                body.rows(24.0, rows.len(), |mut row| {
                     let p = rows[row.index()];
                     row.set_selected(self.selected == Some((p.pid, p.start_time)));
+                    row.col(|ui| {
+                        ui.horizontal(|ui| {
+                            self.icons.show(ui, Some(&p.exe), &p.name, 18.0);
+                            ui.add(egui::Label::new(&p.name).selectable(false));
+                        });
+                    });
                     for text in [
-                        p.name.clone(),
                         p.pid.to_string(),
                         format!("{:.1}%", p.cpu),
                         util::bytes(p.memory),

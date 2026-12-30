@@ -1,3 +1,4 @@
+mod app_icons;
 mod dashboard;
 mod diagnostics;
 mod icons;
