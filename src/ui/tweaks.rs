@@ -1,4 +1,4 @@
-use eframe::egui::{self, Ui};
+use eframe::egui::Ui;
 
 use super::widgets;
 use crate::sys::{shell, tweaks};
@@ -47,13 +47,16 @@ impl View {
                 match &state.on {
                     Ok(current) => {
                         let mut on = *current;
-                        if ui.checkbox(&mut on, t.title).changed() {
+                        if widgets::switch(ui, &mut on, t.title).changed() {
                             action = Some((t, Some(on)));
                         }
+                        ui.label(t.title);
                     }
                     Err(e) => {
-                        ui.add_enabled(false, egui::Checkbox::new(&mut false, t.title))
+                        ui.add_enabled_ui(false, |ui| widgets::switch(ui, &mut false, t.title))
+                            .response
                             .on_disabled_hover_text(e);
+                        ui.label(t.title);
                     }
                 }
                 ui.weak(t.hint);

@@ -1,5 +1,6 @@
 use eframe::egui::{self, Ui};
 
+use super::theme;
 use super::widgets;
 use crate::sys::startup::{self, Entry};
 
@@ -35,23 +36,36 @@ impl View {
             }
             Ok(list) => {
                 egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
-                    for (i, e) in list.iter().enumerate() {
-                        ui.push_id(i, |ui| {
-                            ui.horizontal(|ui| {
-                                let mut enabled = e.enabled;
-                                if ui.checkbox(&mut enabled, "").changed() {
-                                    change = Some((e.clone(), enabled));
+                    ui.set_max_width(ui.available_width() - 12.0);
+                    theme::glass().show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        for (i, e) in list.iter().enumerate() {
+                            ui.push_id(i, |ui| {
+                                if i > 0 {
+                                    ui.separator();
                                 }
-                                ui.strong(&e.name);
-                                ui.weak(e.source.label());
-                                if e.source.needs_admin() {
-                                    ui.weak("· админ");
-                                }
+                                ui.horizontal(|ui| {
+                                    let mut enabled = e.enabled;
+                                    let label = format!("Автозапуск: {}", e.name);
+                                    if widgets::switch(ui, &mut enabled, &label).changed() {
+                                        change = Some((e.clone(), enabled));
+                                    }
+                                    widgets::tile(ui, &e.name);
+                                    ui.vertical(|ui| {
+                                        ui.horizontal(|ui| {
+                                            ui.strong(&e.name);
+                                            ui.weak(e.source.label());
+                                            if e.source.needs_admin() {
+                                                ui.weak("· админ");
+                                            }
+                                        });
+                                        let command = egui::RichText::new(&e.command).small().weak();
+                                        ui.add(egui::Label::new(command).truncate());
+                                    });
+                                });
                             });
-                            ui.add(egui::Label::new(egui::RichText::new(&e.command).small().weak()).truncate());
-                            ui.separator();
-                        });
-                    }
+                        }
+                    });
                 });
             }
         }
