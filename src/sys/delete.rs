@@ -185,19 +185,17 @@ pub fn delete(path: &Path, progress: &Progress) -> Result<Outcome, String> {
         }
         match entry {
             Err(e) => fail(e.path().unwrap_or(&root), &e),
-            // Тип берём из метаданных самой записи: ссылки не разыменовываются.
-            Ok(e) => match e.metadata() {
-                Err(error) => fail(e.path(), &error),
-                Ok(m) if m.is_dir() => {
-                    let kind = Kind { directory: true, link: false };
-                    dirs.push((e.depth(), kind, e.into_path()));
-                }
-                Ok(m) => {
-                    let link = m.is_symlink();
-                    let directory = link && is_dir_link(e.path());
-                    files.push((Kind { directory, link }, e.into_path()));
-                }
-            },
+            // Тип уже известен из списка папки, отдельный запрос на каждый файл не нужен.
+            // Ссылки и junction папками здесь не считаются и внутрь них мы не заходим.
+            Ok(e) if e.file_type().is_dir() => {
+                let kind = Kind { directory: true, link: false };
+                dirs.push((e.depth(), kind, e.into_path()));
+            }
+            Ok(e) => {
+                let link = e.file_type().is_symlink();
+                let directory = link && is_dir_link(e.path());
+                files.push((Kind { directory, link }, e.into_path()));
+            }
         }
     }
     progress.total.store(files.len() as u64, Ordering::Relaxed);
